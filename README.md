@@ -28,7 +28,7 @@ my-skills/
 │   ├── dev-language-selection/  # 开发语言选型决策
 │   ├── long-running-dev-waves/  # AFK 多票波次 + 合入后 hygiene（0.6）
 │   ├── release-windows-python/  # Windows Python 桌面发版编排
-│   └── deliverable-fitness/  # 沿途下蛋：优先发明专利与高质量论文（2.0.0）
+│   └── deliverable-fitness/  # 沿途下蛋：优先发明专利与高质量论文（2.1.0）
 ├── curated/                 # 收藏的第三方技能区（38 个，来自 mattpocock/skills）
 │   └── INDEX.md             # 收藏技能索引（逐技能来源 + 许可证）
 └── .claude-plugin/
@@ -137,7 +137,7 @@ Matt 系技能请从 [mattpocock/skills](https://github.com/mattpocock/skills) �
 - **original/dev-language-selection**：用户原创（开发语言选型决策）。
 - **original/long-running-dev-waves**：用户原创（AFK 多票开发波次编排 + human-gates；合入后刷新 trunk、回收 worktree、清理本地/远程分支、核对 ticket、叠 PR retarget、用户可见变更时更新产品 README）。
 - **original/release-windows-python**：用户原创（编排 generating-python-installer + ship 的 Windows 桌面发版）。
-- **original/deliverable-fitness**：用户原创（沿途下蛋 2.0.0：优先判断发明专利和高质量论文，再区分其余成果的点和时机）。
+- **original/deliverable-fitness**：用户原创（沿途下蛋 2.1.0：优先判断发明专利和高质量论文；论文适合后按交通本域或 ICT 交通交叉选发表途径）。
 - 公开本仓库时请保留各技能目录内的上游许可证声明。
 
 > 数字口径：45 技能 = curated 38（上游现役 37 + 历史版本 1）+ original 7。

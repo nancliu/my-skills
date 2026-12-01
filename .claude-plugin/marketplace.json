@@ -119,6 +119,11 @@
       "description": "Orchestrate a Windows Python desktop release end to end: quality gates, Nuitka+Inno installer via generating-python-installer, then version/tag/notes via ship --no-auto, then GitHub Release + optional PyPI. Use when shipping a CustomTkinter/Tk or similar Windows app (e.g. PaperFlick) as Setup.exe + GitHub Release + PyPI; not for pure library-only or non-Windows releases."
     },
     {
+      "name": "deliverable-fitness",
+      "source": "./original/deliverable-fitness",
+      "description": "判断当前工作已经形成的材料能下成哪一种成果，区分各类成果的点和时机。 在用户说「沿途下蛋」或「沿途下单」，或要求做成果产出分析、判断某项成果是否适合沉淀、 该在何时发表或申报时使用。"
+    },
+    {
       "name": "loop-me",
       "source": "./curated/loop-me",
       "description": "Grill me about specs for the workflows I want to build, within this workspace.",

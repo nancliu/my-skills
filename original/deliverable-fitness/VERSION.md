@@ -13,7 +13,7 @@
 1. 修改 `SKILL.md` 或闸门文件（`patent.md`、`paper.md`、`software.md`、`eggs.md`）。
 2. 在上表最上方加一行，并在下方 Changelog 加一节。
 3. 把 **Current** 和 `SKILL.md` frontmatter 的 `version` 改成同一版本。
-4. 发布到 `nancliu/my-skills` 时，打 annotated tag `v<版本>`，并同步 `original/INDEX.md`、`.claude-plugin/marketplace.json`。`description` 有变化时，同时改根目录 `README.md`。
+4. 发布到 `nancliu/my-skills` 时，打 annotated tag `v<版本>-deliverable-fitness`，并同步 `original/INDEX.md`、`.claude-plugin/marketplace.json`。`description` 有变化时，同时改根目录 `README.md`。
 
 ### 版本类型
 

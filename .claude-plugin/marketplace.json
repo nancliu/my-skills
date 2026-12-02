@@ -124,6 +124,11 @@
       "description": "判断已落盘材料优先归发明专利还是高质量论文，并区分其余成果的点和时机。 在用户说「沿途下蛋」或「沿途下单」，或要求做成果产出分析、判断某项成果是否适合沉淀、 该在何时发表或申报时使用。"
     },
     {
+      "name": "design-brief-builder",
+      "source": "./original/design-brief-builder",
+      "description": "把复杂任务的问题空间整理成可选的 Design Brief，并准备第一轮 grill-with-docs 交接。在用户要求创建、修订、合并 Grill 结论或检查 Design Brief 时执行。对复杂科研、跨专业工程或核心架构可以建议一次；用户未接受前不写文件。用户跳过、普通局部开发，或已有充分设计文档时，沿用 Workflow_RnD，不生成 Brief。不把 Brief 当作研发准入，不生成技术方案。"
+    },
+    {
       "name": "loop-me",
       "source": "./curated/loop-me",
       "description": "Grill me about specs for the workflows I want to build, within this workspace.",

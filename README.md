@@ -1,6 +1,6 @@
 # my-skills · 个人技能库（Claude Code / Cursor / Codex / 豆包 四端通用）
 
-一个公开的 AI 编程技能库：**45 个技能**，分 **原创（`original/`）** 与 **收藏（`curated/`）** 两区，Claude Code、Cursor、Codex、豆包四端开箱即用。
+一个公开的 AI 编程技能库：**46 个技能**，分 **原创（`original/`）** 与 **收藏（`curated/`）** 两区，Claude Code、Cursor、Codex、豆包四端开箱即用。
 
 > **给 AI Agent 的快速导航**
 >
@@ -9,16 +9,16 @@
 
 ## 亮点
 
-- **45 个技能全部可用**：38 个收藏 + 7 个原创，每个都是标准 `SKILL.md`（frontmatter + 附属文件）
-- **来源可溯源**：37 个收藏技能已核实来自 [mattpocock/skills](https://github.com/mattpocock/skills)（MIT License）；1 个为上游已移除技能的历史版本；`original/` 下 4 个为用户原创
+- **46 个技能全部可用**：38 个收藏 + 8 个原创，每个都是标准 `SKILL.md`（frontmatter + 附属文件）
+- **来源可溯源**：37 个收藏技能已核实来自 [mattpocock/skills](https://github.com/mattpocock/skills)（MIT License）；1 个为上游已移除技能的历史版本；`original/` 下 8 个为用户原创
 - **四端安装**：Claude Code 走 marketplace，Cursor / Codex 走 skills CLI，豆包直接上传技能目录
-- **实测**（本地路径）：`npx skills add /path/to/my-skills --list` 可在仓库根级发现全部 45 个技能（两层分区均可被 skills CLI 扫描）
+- **实测**（本地路径）：`npx skills add /path/to/my-skills --list` 可在仓库根级发现全部 46 个技能（两层分区均可被 skills CLI 扫描）
 
 ## 仓库结构
 
 ```
 my-skills/
-├── original/                # 个人原创技能区（当前 7 个）
+├── original/                # 个人原创技能区（当前 8 个）
 │   ├── INDEX.md             # 原创技能索引
 │   ├── USAGE.md             # 使用方法 + 上传/发布原创技能规范（Agent 与用户必读）
 │   ├── TEMPLATE.md          # 新技能模板（复制它起步）
@@ -28,11 +28,12 @@ my-skills/
 │   ├── dev-language-selection/  # 开发语言选型决策
 │   ├── long-running-dev-waves/  # AFK 多票波次 + 合入后 hygiene（0.6）
 │   ├── release-windows-python/  # Windows Python 桌面发版编排
-│   └── deliverable-fitness/  # 沿途下蛋：优先发明专利与高质量论文（2.1.0）
+│   ├── deliverable-fitness/  # 沿途下蛋：优先发明专利与高质量论文（2.1.0）
+│   └── design-brief-builder/  # 可选 Design Brief（1.0.0）
 ├── curated/                 # 收藏的第三方技能区（38 个，来自 mattpocock/skills）
 │   └── INDEX.md             # 收藏技能索引（逐技能来源 + 许可证）
 └── .claude-plugin/
-    └── marketplace.json     # Claude Code marketplace 清单（45 个 plugin）
+    └── marketplace.json     # Claude Code marketplace 清单（46 个 plugin）
 ```
 
 ## 安装源纪律（必读）
@@ -65,6 +66,7 @@ CLI 发现列表是扁平技能名；`--skill original/chinese-technical-report`
 - `long-running-dev-waves`
 - `release-windows-python`
 - `deliverable-fitness`
+- `design-brief-builder`
 
 ## 防重复 / 防错名（同类问题）
 
@@ -158,9 +160,10 @@ Matt 系技能请从 [mattpocock/skills](https://github.com/mattpocock/skills) �
 - **original/long-running-dev-waves**：用户原创（AFK 多票开发波次编排 + human-gates；合入后刷新 trunk、回收 worktree、清理本地/远程分支、核对 ticket、叠 PR retarget、用户可见变更时更新产品 README）。
 - **original/release-windows-python**：用户原创（编排 generating-python-installer + ship 的 Windows 桌面发版）。
 - **original/deliverable-fitness**：用户原创（沿途下蛋 2.1.0：优先判断发明专利和高质量论文；论文适合后按交通本域或 ICT 交通交叉选发表途径）。
+- **original/design-brief-builder**：用户原创（Design Brief 1.0.0：可选整理问题空间，交给第一轮 grill-with-docs；不写技术方案）。
 - 公开本仓库时请保留各技能目录内的上游许可证声明。
 
-> 数字口径：45 技能 = curated 38（上游现役 37 + 历史版本 1）+ original 7。
+> 数字口径：46 技能 = curated 38（上游现役 37 + 历史版本 1）+ original 8。
 
 ## 开始使用
 

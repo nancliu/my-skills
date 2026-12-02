@@ -14,29 +14,41 @@
 
 | 技能类型 | 安装源 | 命令要点 |
 | --- | --- | --- |
-| `original/*`（本仓库原创） | `nancliu/my-skills` | **必须** `--skill original/<名>`；禁止无 `--skill` 整库装 |
+| `original/*`（本仓库原创） | `nancliu/my-skills` | **必须** `--skill <名>`（扁平名，无 `original/` 前缀）+ **`-g`**；禁止无 `--skill` 整库装 |
 | Matt / curated 同名技能 | `mattpocock/skills` | **不要**从本仓库 `curated/` 再装 |
 | 其它第三方 | 各自上游 | 不在本仓库范围 |
 
 用户说「把 my-skills 装上 / 装语言选型技能」时，正确示例：
 
 ```bash
-npx skills add nancliu/my-skills --skill original/dev-language-selection --agent cursor -y
+npx skills add nancliu/my-skills --skill dev-language-selection --agent cursor -g -y
 ```
 
-错误示例（已装 Matt 时会覆盖 Source）：
+错误示例：
 
 ```bash
+# 已装 Matt 时会覆盖 Source
 npx skills add nancliu/my-skills --agent cursor -y
+# --skill 带路径前缀会匹配失败
+npx skills add nancliu/my-skills --skill original/dev-language-selection -y
+# 在业务仓库 cwd 下漏 -g，会装到该仓库 .agents/
+npx skills add nancliu/my-skills --skill chinese-technical-report --agent cursor -y
 ```
 
-### 1.2 四端安装入口
+### 1.2 防重复 / 防错名
+
+- **禁止泛名**：目录与 `name` 不得为 `my-skill`、`helper`、`utils`；须表达用途（如 `chinese-technical-report`）。
+- **禁止双副本**：不要在 Cursor Agent Store 再放与 `original/` 同主题的技能；Agent 会同时匹配两套 description。
+- **装前查重**：`npx skills list -g -a cursor`；发现同主题异名先删再装。
+- **装后验收**：路径 `~/.agents/skills/<名>`，Source=`nancliu/my-skills`，文件数与仓库 `original/<名>/` 一致。
+
+### 1.3 四端安装入口
 
 | 端 | 方式 |
 | --- | --- |
 | Claude Code | `/plugin marketplace add nancliu/my-skills`，再按需启用 **original** 插件 |
-| Cursor | `npx skills add nancliu/my-skills --skill original/<名> --agent cursor -y` |
-| Codex | `npx skills add nancliu/my-skills --skill original/<名> --agent codex -y` |
+| Cursor | `npx skills add nancliu/my-skills --skill <名> --agent cursor -g -y` |
+| Codex | `npx skills add nancliu/my-skills --skill <名> --agent codex -g -y` |
 | 豆包 | 客户端上传 **`original/<技能名>/`** 目录（不要传 curated） |
 
 ## 2. 新增原创技能（上传流程）
@@ -44,7 +56,8 @@ npx skills add nancliu/my-skills --agent cursor -y
 > 在豆包/Claude Code 等 Agent 中要求"把本地技能发布到仓库"时，按以下步骤执行。
 
 1. **建目录**：复制 `original/TEMPLATE.md` → `original/<技能名>/SKILL.md`；
-   目录名用 kebab-case（如 `tech-report-writing`），必须与 frontmatter 的 `name` 一致。
+   目录名用 kebab-case（如 `tech-report-writing`），必须与 frontmatter 的 `name` 一致；
+   **禁止** `my-skill` 等泛名；新建前扫 `INDEX.md` 与已装技能，避免同主题重复。
 2. **填 frontmatter**：
    - `name`：与目录名一致；
    - `description`：一句话说清"做什么 + 何时用"（会原样进入 marketplace.json 与 INDEX）；
@@ -55,10 +68,11 @@ npx skills add nancliu/my-skills --agent cursor -y
 5. **发布**：`git add -A && git commit -m "add skill: <技能名>" && git push`
    （推送至 `git@github.com:nancliu/my-skills.git`）。
 6. **本机安装（只装新技能）**：
-   `npx skills add nancliu/my-skills --skill original/<技能名> --agent cursor -y`
-   （禁止无 `--skill` 的整库安装，以免覆盖已装 Matt 技能的 Source）。
+   `npx skills add nancliu/my-skills --skill <技能名> --agent cursor -g -y`
+   （禁止无 `--skill` 的整库安装；禁止再复制到 Agent Store）。
 7. **验证**：`npx skills add nancliu/my-skills --list` 能看到新技能；
-   `npx skills list -g -a cursor` 中该技能 Source 为 `nancliu/my-skills`。
+   `npx skills list -g -a cursor` 中该技能 Source 为 `nancliu/my-skills`，
+   且路径在 `~/.agents/skills/<技能名>`、文件齐全；本机无同主题异名副本。
 
 ## 3. 更新与删除
 

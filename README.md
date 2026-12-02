@@ -42,25 +42,41 @@ my-skills/
 | 要装什么 | 正确安装源 | 正确命令形态 | 禁止 |
 | --- | --- | --- | --- |
 | Matt / 工作流技能（`tdd`、`research`、`writing-*` 等） | **上游** [mattpocock/skills](https://github.com/mattpocock/skills) | `npx skills add mattpocock/skills --skill <名> --agent cursor -y` | 从 `nancliu/my-skills` 的 `curated/` 再装一遍 |
-| 本仓库原创（`original/`） | **本仓库** [nancliu/my-skills](https://github.com/nancliu/my-skills) | `npx skills add nancliu/my-skills --skill original/<名> --agent <agent> -y` | 省略 `--skill` 的整库安装（会连带装 curated） |
+| 本仓库原创（`original/`） | **本仓库** [nancliu/my-skills](https://github.com/nancliu/my-skills) | `npx skills add nancliu/my-skills --skill <名> --agent <agent> -g -y` | 省略 `--skill` 的整库安装；在业务仓库 cwd 下漏加 `-g`（会装到项目本地 `.agents/`） |
 | 其它第三方（百炼、pstack、windows-scripting 等） | 各自上游仓库 | 按其 README | 不要指望它们在本仓库里 |
+
+**`--skill` 参数 = frontmatter `name`（与目录名相同），不要带 `original/` 前缀。**  
+CLI 发现列表是扁平技能名；`--skill original/chinese-technical-report` 会报 `SKILLS_NO_MATCHING_SKILLS`，正确写法是 `--skill chinese-technical-report`。
 
 **Agent 接到「安装 my-skills / 装上某某原创技能」时必须：**
 
-1. 只安装 `original/` 下目标技能；一次一个或多个，一律带 `--skill original/<技能名>`。
+1. 只安装 `original/` 下目标技能；`--skill` 用扁平名（如 `chinese-technical-report`），并加 **`-g`** 装到用户全局。
 2. 若用户要装 Matt 系技能：改走 `mattpocock/skills`，并说明不要从本仓库 `curated/` 装。
-3. 安装前可用 `npx skills list -g -a cursor`（或对应 agent）核对是否已存在同名技能；已存在且 Source 正确则跳过。
+3. 安装前用 `npx skills list -g -a cursor` 核对：同名已存在且 Source 为 `nancliu/my-skills` 则跳过；若存在**同主题异名**（如错误的 `my-skill`），先删异名副本再装。
 4. **默认不做**整库安装：`npx skills add nancliu/my-skills --agent cursor -y`（无 `--skill`）。仅当用户明确说「整库覆盖安装 / 本机尚无 Matt 技能」时才可整库装。
+5. **禁止**再在 Cursor Agent Store / `~/.cursor/skills` 手搓一份同主题技能（易产生 `my-skill` 这类错名重复）。原创技能只以本仓库 `original/<名>` 为权威，本机只通过 skills CLI 安装。
 
-当前 `original/` 技能名（安装时原样使用）：
+当前 `original/` 技能名（`--skill` 原样使用，无前缀）：
 
-- `original/cn-blog-writing`
-- `original/chinese-technical-report`
-- `original/technical-standard-drafting`
-- `original/dev-language-selection`
-- `original/long-running-dev-waves`
-- `original/release-windows-python`
-- `original/deliverable-fitness`
+- `cn-blog-writing`
+- `chinese-technical-report`
+- `technical-standard-drafting`
+- `dev-language-selection`
+- `long-running-dev-waves`
+- `release-windows-python`
+- `deliverable-fitness`
+
+## 防重复 / 防错名（同类问题）
+
+曾出现过：Agent Store 里残留错名 `my-skill`，与 `chinese-technical-report` 同主题并存，Agent 同时匹配到两套。避免办法：
+
+| 规则 | 说明 |
+| --- | --- |
+| 一名一意 | 目录名 = `SKILL.md` 的 `name` = marketplace `name` = INDEX 技能名；禁止 `my-skill`、`helper`、`utils` 等泛名 |
+| 单权威源 | 原创只维护在 `original/<名>/`；不要在 Agent Store 再放一份「简化版/旧版」 |
+| 装前查重 | `npx skills list -g -a cursor`；按关键词扫 description，发现同主题异名先清理 |
+| 全局安装 | 加 `-g`；装完核对路径为 `~/.agents/skills/<名>`，Source 为 `nancliu/my-skills`，文件数与仓库目录一致 |
+| 更新用重装 | 改完 push 后：`npx skills add nancliu/my-skills --skill <名> --agent cursor -g -y`；不要手工复制到 Agent Store |
 
 ## 安装（四端）
 
@@ -82,22 +98,26 @@ my-skills/
 # 预览本仓库技能（含 original + curated）
 npx skills add nancliu/my-skills --list
 
-# ✅ 推荐：只装本仓库原创（示例：语言选型）
-npx skills add nancliu/my-skills --skill original/dev-language-selection --agent cursor -y
+# ✅ 推荐：只装本仓库原创（示例：语言选型 / 中文报告）
+npx skills add nancliu/my-skills --skill dev-language-selection --agent cursor -g -y
+npx skills add nancliu/my-skills --skill chinese-technical-report --agent cursor -g -y
 
-# ✅ 一次装多个原创（重复 --skill）
+# ✅ 一次装多个原创（重复 --skill；名=目录名，不要加 original/）
 npx skills add nancliu/my-skills \
-  --skill original/cn-blog-writing \
-  --skill original/chinese-technical-report \
-  --skill original/technical-standard-drafting \
-  --skill original/dev-language-selection \
-  --agent cursor -y
+  --skill cn-blog-writing \
+  --skill chinese-technical-report \
+  --skill technical-standard-drafting \
+  --skill dev-language-selection \
+  --agent cursor -g -y
 
 # ✅ Matt 系：走上游，不要走本仓库 curated
-npx skills add mattpocock/skills --skill tdd --agent cursor -y
+npx skills add mattpocock/skills --skill tdd --agent cursor -g -y
 
 # ❌ 避免（已装 Matt 时会覆盖 Source）
 # npx skills add nancliu/my-skills --agent cursor -y
+# ❌ 避免（--skill 带 original/ 前缀会匹配失败）
+# npx skills add nancliu/my-skills --skill original/chinese-technical-report -y
+# ❌ 避免（在业务仓库目录下漏 -g，会装到该仓库 .agents/）
 
 # Codex 同理，把 --agent cursor 换成 --agent codex
 # 本地调试：把仓库地址换成 /path/to/my-skills 即可
@@ -117,7 +137,7 @@ Matt 系技能请从 [mattpocock/skills](https://github.com/mattpocock/skills) �
 - 同步登记两处：`.claude-plugin/marketplace.json` 加一条 plugin（`source: "./original/<技能名>"`）、`original/INDEX.md` 加一行；
 - **更新已有技能且改了 `description`/行为摘要时**：marketplace、INDEX、根 `README.md` 对应说明一并改到一致（见 `original/USAGE.md` §3）；
 - 提交推送：`git add -A && git commit -m "add skill: <技能名>" && git push`（仓库 `github.com/nancliu/my-skills`）；
-- 本机生效：`npx skills add nancliu/my-skills --skill original/<技能名> --agent cursor -y`（**禁止**整库重装）。
+- 本机生效：`npx skills add nancliu/my-skills --skill <技能名> --agent cursor -g -y`（**禁止**整库重装；**禁止**再写一份到 Agent Store）。
 
 人类用户手动流程（5 步）：
 
@@ -144,6 +164,6 @@ Matt 系技能请从 [mattpocock/skills](https://github.com/mattpocock/skills) �
 
 ## 开始使用
 
-1. 原创技能：按「安装源纪律」从 `nancliu/my-skills` **带 `--skill original/...`** 安装；
+1. 原创技能：按「安装源纪律」从 `nancliu/my-skills` **带 `--skill <名> -g`** 安装；
 2. Matt 技能：从 `mattpocock/skills` 安装；
-3. 新增/更新原创：改 `original/` 后按 USAGE 登记并 `git commit && git push`。
+3. 新增/更新原创：改 `original/` 后按 USAGE 登记并 `git commit && git push`；本机不要另存 Agent Store 副本。

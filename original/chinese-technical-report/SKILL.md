@@ -1,18 +1,19 @@
 ---
 name: chinese-technical-report
 description: >-
-  按中文技术/赛题研究报告规范撰写或修订报告（研究报告、附录、技术总结、案例结果报告）。强调章—节—段、图号表号配合、证据可核与领域用语。在用户要求写报告、改报告、对照知识库/规则表更新报告、检查中文表达，或编辑提交材料与研究报告类 Markdown 时使用。
+  按中文技术/赛题研究报告规范撰写或修订报告（研究报告、附录、技术总结、案例结果报告、调研/参会/工作/归国总结报告）。强调章—节—段、图号表号配合、证据可核、领域用语，以及公文体封面/仿宋正文/附件分页等版式。在用户要求写报告、改报告、统一报告格式、对照知识库/规则表更新报告、检查中文表达，或编辑提交材料与研究报告类 Markdown/docx 时使用。
 ---
 
 # 中文技术报告编写
 
-先分清文稿类型，再按「章—节—段 + 图表」组织。正式提交正文与答辩口播稿、队内供料稿是不同体裁。
+先分清文稿类型，再按「章—节—段 + 图表」组织。正式提交正文与答辩口播稿、队内供料稿是不同体裁；院内调研／参会／工作／归国总结等公文体另有封面与正文字体约定，见 [`official-report-format.md`](official-report-format.md)。
 
 本 skill 吸收开放生态中若干写法（结构/短句、证据分层、去空话），固定为中文技术/赛题报告语境；细则见 [`structure-and-figures.md`](structure-and-figures.md)。起源于交通拥堵治理 / 规划仿真赛题项目，通用规则可复用；项目特有核对清单见 [`kb-report-sync.md`](kb-report-sync.md)（可按本仓库路径替换为你的真源）。
 
 ## When to use
 
 - 写或改中文研究报告、赛题提交材料、附录、技术总结
+- 写或改调研报告、参会报告、工作报告、归国总结报告，或统一其 Word 版式
 - 要求「按中文习惯排版」「章—节—段」「图题表题位置」
 - 对照规则表 / 知识库 / 样品哈希同步报告口径
 - 检查标题是否写了结论、是否混入口播或开发黑话
@@ -27,6 +28,7 @@ description: >-
 | 附录供料 | `docs/mvp/知识库研究报告附录草稿.md` | 执笔剪贴 | 表、样品、否定句；少过程旁白 |
 | 答辩技术总结 | `docs/mvp/知识库技术总结.md` | 口播 / PPT | 可保留「图ID / 口播」块 |
 | 案例结果报告 | `docs/reports/**` | 队内 / 附录 | 实验条件、数字、诚实边界 |
+| 调研／参会／工作／归国报告 | 院内或报部 docx／配套 md | 领导／对口单位 | 章—节—段；公文体版式见 [`official-report-format.md`](official-report-format.md) |
 
 **硬边界**：答辩稿里的「结论句 / 口播 / PPT页建议」留在答辩稿；正式研究报告正文用陈述句承载结论。队内状态栏（供料人、@提及、日期催料）放在 README 或文首元数据，定稿前从章节正文剥离。
 
@@ -142,6 +144,7 @@ description: >-
 - 章—节—段与图表：[`structure-and-figures.md`](structure-and-figures.md)
 - 修订模式：[`revision-patterns.md`](revision-patterns.md)
 - 标准国际会议参会报告：[`standards-meeting-report.md`](standards-meeting-report.md)
+- 调研／参会／工作／归国类版式：[`official-report-format.md`](official-report-format.md)
 - Markdown 转 Word 构建：[`md-to-docx-build.md`](md-to-docx-build.md)
 - 知识库章节同步：[`kb-report-sync.md`](kb-report-sync.md)
 - 提交约束：项目内 `docs/submission/README.md`（若有）

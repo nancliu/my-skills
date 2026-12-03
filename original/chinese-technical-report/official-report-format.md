@@ -1,6 +1,6 @@
 # 调研／参会／工作／归国类中文报告版式
 
-配合 [`SKILL.md`](SKILL.md)、[`md-to-docx-build.md`](md-to-docx-build.md)、[`standards-meeting-report.md`](standards-meeting-report.md) 使用。适用于院内调研报告、参会报告、工作报告、因公临时出国团组归国总结报告等**公文体交付**；与赛题「正式研究报告」的宋体正文版式可并存，按文稿类型选用。
+配合 [`SKILL.md`](SKILL.md)、[`md-to-docx-build.md`](md-to-docx-build.md)、[`standards-meeting-report.md`](standards-meeting-report.md) 使用。适用于院内调研报告、参会报告、工作报告、因公临时出国团组归国总结报告等**公文体交付**。技术报告正文常用宋体，公文体用仿宋，按文稿类型选用。
 
 ## 1. 封面层次
 
@@ -45,6 +45,6 @@
 
 ## 6. 与 md→docx 构建的关系
 
-- 赛题／评委向「正式研究报告」：正文常用**宋体**，见 [`md-to-docx-build.md`](md-to-docx-build.md)。
+- 技术报告：正文常用**宋体**，见 [`md-to-docx-build.md`](md-to-docx-build.md)。
 - 本文件所述公文体报告：正文用**仿宋**；可用同一转换链，但正文 eastAsia 与交付抽查标准按本节，不与宋体研究报告混用同一套「唯一正文样式」而不加区分。
 - 含封面、落款、附件分页的定稿，可在 pandoc 生成后用 Word／脚本做版式后处理；**不要**用改写段落 `Range.Text` 的方式清理空格（易破坏图片与域）。优先：样式与段落属性、查找替换、段前分页属性。

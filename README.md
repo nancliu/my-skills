@@ -23,7 +23,7 @@ my-skills/
 │   ├── USAGE.md             # 使用方法 + 上传/发布原创技能规范（Agent 与用户必读）
 │   ├── TEMPLATE.md          # 新技能模板（复制它起步）
 │   ├── cn-blog-writing/     # 中文技术博客编写（掘金/知乎）
-│   ├── chinese-technical-report/  # 中文技术/赛题研究报告编写
+│   ├── chinese-technical-report/  # 中文技术报告编写
 │   ├── technical-standard-drafting/  # 技术标准/规范起草
 │   ├── dev-language-selection/  # 开发语言选型决策
 │   ├── long-running-dev-waves/  # AFK 多票波次 + 合入后 hygiene（0.6）

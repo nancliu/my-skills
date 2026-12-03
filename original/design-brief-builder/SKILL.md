@@ -1,6 +1,6 @@
 ---
 name: design-brief-builder
-version: 1.0.0
+version: 1.1.0
 description: >-
   把复杂任务的问题空间整理成可选的 Design Brief，并准备第一轮 grill-with-docs 交接。
   在用户要求创建、修订、合并 Grill 结论或检查 Design Brief 时执行。
@@ -11,7 +11,7 @@ description: >-
 
 # Design Brief Builder
 
-当前版本 1.0.0。升版本时同时改 frontmatter 的 `version` 和 [VERSION.md](VERSION.md)。
+当前版本 1.1.0。升版本时同时改 frontmatter 的 `version` 和 [VERSION.md](VERSION.md)。
 
 Brief 定义问题空间。科研仍从 Research Question 开始，工程仍从场景或需求开始。不做 Brief 时，Workflow_RnD 的后续步骤不变。
 
@@ -57,7 +57,7 @@ Brief 定义问题空间。科研仍从 Research Question 开始，工程仍从�
 
 先用用户本次给出的材料。再按 [references/brief-types.md](references/brief-types.md) 的材料规则选择文件。不扫描整个仓库。旧方案只进入证据索引，不写成当前 Decision。外部路径只记录，不在工作区外改文件。
 
-完成标准：Brief 里列得出实际读过的路径。没读到的内容写「本次未发现」。
+完成标准：Brief 里列得出实际读过的路径。没读到的内容写「本次未发现」。已点名的术语表或命名真源里，问题句用到的词都读过；同一词的两句定义并列，并标成 Grill 的第一问。
 
 ### 4. 写专业知识
 
@@ -92,7 +92,7 @@ Brief 定义问题空间。科研仍从 Research Question 开始，工程仍从�
 
 知识类型只用 Fact、Evidence、Hypothesis、Inference、Speculation、Decision、Open Question。Assumption、Unknown、Preference 只作为辅助属性，并指回知识类型条目。
 
-完成标准：`design-brief.md`、`evidence-index.md`、`open-issues.md` 已经互链。下一阶段设计任务要求没有选定架构。
+完成标准：四份文件互相链接，并且写着同一个版本号和同一个状态。下一阶段设计任务要求没有选定架构。
 
 ### 7. 做质量门
 
@@ -114,9 +114,23 @@ Brief 定义问题空间。科研仍从 Research Question 开始，工程仍从�
 
 ## 修订与批准
 
-合并 Grill 结论时，更新知识类型、辅助属性、开放问题和修订记录，状态改为 Reviewed。用户明确批准后才改为 Approved。没听到批准，不使用 Approved。
+合并 Grill 结论时，更新知识类型、辅助属性、开放问题和修订记录，状态改为 Reviewed。同时改写正文里会被下一步直接执行的句子，使它们与最新 Decision 一致。冲突的旧句改掉，或在该句末尾标明「Grill 前的句子」并指向新的 Decision。背景里已经发生过的事实可以保留，不把它们写成当前操作指令。
 
-修订记录只增加版本序号，例如 v2。不删除已确认的 Decision。发现与已确认 Decision 冲突时，并列写下，请用户决定。
+四份文件里的版本号和状态写成同一句。升版本时一起改。
+
+用户明确批准后才改为 Approved。没听到批准，不使用 Approved。
+
+批准时告诉用户：第一轮 Grill 在共同理解被确认时结束。下一轮只在新的对照结果可能推翻已确认 Decision 时再开。
+
+修订记录只增加版本序号，例如 v2。不删除已确认的 Decision。发现与已确认 Decision 冲突时，并列写下，请用户决定。只把正文对齐到已经确认的 Decision 时，状态保持不变。
+
+## 移交外部仓库
+
+用户要求把已批准的 Brief 写入外部研究仓库时才做。先列出命名真源、术语表和表征包三处与 Decision 的冲突，再落笔。
+
+命名真源和术语表里，与已批准用语冲突的句子改成 Decision 的用词。旧称留一条，标明不再用于新句。计算规则、字段和「是否已经完成」保持不动，除非用户单独要求修改。
+
+移交之后，把副本路径写进 Brief，并改掉「本次不改外部仓库」这类已经失效的句子。四份文件的版本号和状态仍保持同一句。
 
 ## 产物
 
